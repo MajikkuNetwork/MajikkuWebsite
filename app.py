@@ -22,6 +22,11 @@ CLIENT_SECRET = os.getenv("CLIENT_SECRET")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
 
+# Development branch defaults to restricted access.
+STAFF_ONLY_MODE = os.getenv("STAFF_ONLY_MODE", "true").strip().lower() not in {"0", "false", "no", "off"}
+HYTALE_LOGIN_ENABLED = os.getenv("HYTALE_LOGIN_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+STORE_ENABLED = os.getenv("STORE_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+
 # Shared Majikku identity/game database.
 GENERAL_DB = os.getenv("MYSQL_GENERAL_DB", "majikkuo_general")
 
@@ -579,8 +584,8 @@ def resolve_permissions(role_ids):
         permissions.update(ROLE_PERMISSIONS.get(role_name, set()))
     return role_names, permissions
 
-def refresh_session_permissions(user_id):
-    role_names, permissions = resolve_permissions(get_discord_roles(user_id))
+def refresh_session_permissions(user_id, role_ids=None):
+    role_names, permissions = resolve_permissions(get_discord_roles(user_id) if role_ids is None else role_ids)
     session["staff_roles"] = sorted(role_names)
     session["permissions"] = sorted(permissions)
     # Compatibility with existing templates while they are migrated.
@@ -772,10 +777,47 @@ def send_wiki_approval_request(sub_id, title, category, author_name, sub_type, c
     headers = {"Authorization": f"Bot {os.getenv('BOT_TOKEN')}", "Content-Type": "application/json"}
     requests.post(url, headers=headers, json={"embeds": [embed], "components": components})
 
+# --- DEVELOPMENT ACCESS CONTROL ---
+def staff_login_roles():
+    # An explicit allowlist can replace the existing staff roster defaults.
+    override = os.getenv("STAFF_LOGIN_ROLE_IDS")
+    if override is not None:
+        return {value.strip() for value in override.split(",") if value.strip().isdigit()}
+    return {str(value) for value in ROLE_IDS.values() if value} | {
+        str(role["id"]) for group in STAFF_GROUPS for role in group["roles"]
+    }
+
+def development_denied():
+    return render_template("coming_soon.html",
+        title="Development Access Only",
+        message="Majikku Network is under development. This feature is currently unavailable or restricted to authorized staff.",
+        action_url="/", action_label="Return Home", user=session.get("user")), 403
+
+@app.before_request
+def enforce_development_access():
+    if request.endpoint in {"static", "logout"}:
+        return
+    if STAFF_ONLY_MODE and "user" in session:
+        user_id = session["user"].get("id")
+        roles = get_discord_roles(user_id) if user_id else set()
+        if not roles.intersection(staff_login_roles()):
+            session.clear()
+            return development_denied()
+        refresh_session_permissions(user_id, roles)
+    if not HYTALE_LOGIN_ENABLED and request.endpoint in {"hytale_login", "hytale_callback"}:
+        return development_denied()
+    if not STORE_ENABLED and request.endpoint == "support_purchase":
+        return development_denied()
+
 # --- LOGIN & SESSIONS ---
 @app.route('/login')
 def login():
-    return redirect(f"https://discord.com/api/oauth2/authorize?client_id={CLIENT_ID}&redirect_uri={REDIRECT_URI}&response_type=code&scope=identify")
+    state = secrets.token_urlsafe(32)
+    session["discord_oauth_state"] = state
+    return redirect("https://discord.com/api/oauth2/authorize?" + urlencode({
+        "client_id": CLIENT_ID, "redirect_uri": REDIRECT_URI,
+        "response_type": "code", "scope": "identify", "state": state
+    }))
 
 @app.route('/callback')
 def callback():
@@ -785,8 +827,10 @@ def callback():
         return redirect(url_for('home'))
 
     code = request.args.get('code')
-    if not code:
-        return redirect(url_for('login'))
+    expected_state = session.pop("discord_oauth_state", None)
+    returned_state = request.args.get("state", "")
+    if not code or not expected_state or not secrets.compare_digest(expected_state, returned_state):
+        return "Invalid or expired login request. Please start login again.", 400
 
     data = {
         'client_id': CLIENT_ID, 
@@ -798,18 +842,24 @@ def callback():
 
     try:
         # 2. Exchange Code for Token
-        token_resp = requests.post(f'{API_ENDPOINT}/oauth2/token', data=data, headers={'Content-Type': 'application/x-www-form-urlencoded'})
+        token_resp = requests.post(f'{API_ENDPOINT}/oauth2/token', data=data, headers={'Content-Type': 'application/x-www-form-urlencoded'}, timeout=10)
         token_resp.raise_for_status() # This raises the error if it fails
         
         # 3. Get User Info
-        user_resp = requests.get(f'{API_ENDPOINT}/users/@me', headers={'Authorization': f'Bearer {token_resp.json().get("access_token")}'})
+        user_resp = requests.get(f'{API_ENDPOINT}/users/@me', headers={'Authorization': f'Bearer {token_resp.json().get("access_token")}'}, timeout=10)
+        user_resp.raise_for_status()
         user_data = user_resp.json()
-        
-        # 4. Save Session
-        session['user'] = user_data
-        
-        # 5. Resolve Discord roles into website capabilities.
-        refresh_session_permissions(user_data['id'])
+        if not user_data.get("id"):
+            return "Discord identity could not be verified.", 403
+        roles = get_discord_roles(user_data["id"])
+        if STAFF_ONLY_MODE and not roles.intersection(staff_login_roles()):
+            session.clear()
+            return development_denied()
+
+        # Only retain the profile fields used by the website.
+        session.clear()
+        session['user'] = {key: user_data[key] for key in ("id", "username", "global_name", "avatar", "discriminator") if key in user_data}
+        refresh_session_permissions(user_data['id'], roles)
         
     except requests.exceptions.HTTPError as e:
         # If Discord says "Bad Request" (400), it usually means the code expired or was reused.
@@ -817,10 +867,11 @@ def callback():
         if e.response.status_code == 400:
             print(f"OAuth Code invalid or expired (User likely refreshed): {e}")
             return redirect(url_for('login'))
-        return f"Login Error: {e}"
+        return "Discord login failed.", 502
         
     except Exception as e:
-        return f"Internal Login Error: {e}"
+        session.clear()
+        return "Login could not be completed.", 502
     
     return redirect(url_for('home'))
 
