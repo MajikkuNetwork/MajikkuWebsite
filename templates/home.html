@@ -6,8 +6,8 @@
     <h1>Welcome to Majikku</h1>
     <p>Adventure across a community-built Hytale network where exploration, creativity, lore, and custom experiences come together beneath the aurora.</p>
     <div class="hero-actions">
-      <a class="btn" href="/wiki">Explore the Wiki</a>
-      <a class="btn" href="/events">View Events</a>
+      {% if not staff_only_mode or session.get("user") %}<a class="btn" href="/wiki">Explore the Wiki</a>
+      <a class="btn" href="/events">View Events</a>{% endif %}
       <a class="btn" href="https://discord.com/invite/yMDBmnQCYd" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </div>
   </div>
