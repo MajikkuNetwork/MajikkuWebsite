@@ -958,7 +958,7 @@ def has_permission(permission):
 
 @app.context_processor
 def permission_template_helpers():
-    return {"has_permission": has_permission}
+    return {"has_permission": has_permission, "staff_only_mode": STAFF_ONLY_MODE, "store_enabled": STORE_ENABLED}
 
 def require_permission(permission):
     def decorator(fn):
@@ -1161,6 +1161,11 @@ def enforce_development_access():
             session.clear()
             return development_denied()
         refresh_session_permissions(user_id, roles)
+    if STAFF_ONLY_MODE and "user" not in session and request.endpoint not in {
+        None, "home", "staff", "legal_page", "login", "callback", "apply",
+        "submit_application", "favicon"
+    }:
+        return development_denied()
     if not HYTALE_LOGIN_ENABLED and request.endpoint in {"hytale_login", "hytale_callback"}:
         return development_denied()
     if not STORE_ENABLED and request.endpoint == "support_purchase":
@@ -1736,6 +1741,10 @@ def legal_page(doc_type):
 # --- FORMS ---
 @app.route('/apply')
 def apply():
+    if STAFF_ONLY_MODE:
+        session.setdefault("application_csrf", secrets.token_urlsafe(32))
+        return render_template("apply.html", user=session.get("user"), player=None,
+                               manual_application=True, application_csrf=session["application_csrf"])
     if 'user' not in session:
         return redirect(url_for('login'))
 
@@ -1747,8 +1756,117 @@ def apply():
         player=hytale_data
     )
 
+# Best-effort per-worker rate limit; use a shared limiter for public launch.
+from threading import Lock
+from collections import OrderedDict
+_application_attempts = OrderedDict()
+_application_lock = Lock()
+
+def submit_development_application():
+    def fail(message, status=400):
+        return jsonify(success=False, error=message), status
+
+    if request.content_length is None or request.content_length > 65536:
+        return fail("Invalid application size.", 413)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return fail("Invalid application.")
+    token = data.get("csrf")
+    expected = session.get("application_csrf")
+    if not isinstance(token, str) or not expected or not secrets.compare_digest(token, expected):
+        return fail("Please reload the application form.", 403)
+
+    def field(key, limit):
+        value = data.get(key)
+        return value.strip() if isinstance(value, str) and len(value.strip()) <= limit else ""
+
+    username = field("discord_username", 32)
+    discord_id = field("discord_id", 20)
+    hytale_name = field("hytale_name", 64)
+    team = field("team", 40)
+    teams = {"Moderation Team", "Development Team", "Build Team", "Artist Team",
+             "Story Teller Team", "Coordinator Team", "Modeling Team", "Tester Team"}
+    age = field("age", 3)
+    timezone = field("timezone", 30)
+    availability = field("availability", 20)
+    languages = field("languages", 200)
+    answers = data.get("answers")
+    if (not username or not discord_id.isascii() or not discord_id.isdigit()
+            or not 17 <= len(discord_id) <= 20 or not hytale_name or team not in teams
+            or not age.isascii() or not age.isdigit() or not 16 <= int(age) <= 100
+            or not timezone or not availability or not isinstance(answers, dict)
+            or not 1 <= len(answers) <= 40):
+        return fail("Please complete the required application fields.")
+    if answers.get("In Discord?") != "Yes" or answers.get("DMs Enabled?") != "Yes":
+        return fail("Please confirm the Discord requirements.")
+    if any(not isinstance(k, str) or not k.strip() or len(k) > 256
+           or not isinstance(v, str) or len(v) > 1500 for k, v in answers.items()):
+        return fail("Invalid application answers.")
+    if not DISCORD_WEBHOOK_URL:
+        return fail("Applications are temporarily unavailable.", 503)
+    now = time.monotonic()
+    ip = request.remote_addr or "unknown"
+    with _application_lock:
+        for key in list(_application_attempts):
+            if now - _application_attempts[key] >= 60:
+                del _application_attempts[key]
+        if ip in _application_attempts or len(_application_attempts) >= 4096:
+            return fail("Please wait a minute before submitting again.", 429)
+        _application_attempts[ip] = now
+
+    fields = [
+        {"name": "Discord username (unverified)", "value": username},
+        {"name": "Discord ID (unverified)", "value": discord_id},
+        {"name": "Hytale username (unverified)", "value": hytale_name},
+        {"name": "Age", "value": age},
+        {"name": "Timezone", "value": timezone},
+        {"name": "Availability", "value": availability},
+        {"name": "Languages", "value": languages or "N/A"},
+    ]
+    for question, answer in answers.items():
+        answer = answer.strip() or "N/A"
+        for offset in range(0, len(answer), 1000):
+            fields.append({"name": question[:240] + (" (continued)" if offset else ""),
+                           "value": answer[offset:offset+1000]})
+    # Discord forum webhook: one initial post, followed by bounded answer embeds.
+    batches = []
+    batch = []
+    size = 0
+    for item in fields:
+        cost = len(item["name"]) + len(item["value"])
+        if batch and (len(batch) >= 25 or size + cost > 4800):
+            batches.append(batch)
+            batch, size = [], 0
+        batch.append(item)
+        size += cost
+    if batch:
+        batches.append(batch)
+    try:
+        response = requests.post(DISCORD_WEBHOOK_URL, params={"wait": "true"}, json={
+            "thread_name": f"DEV APP: {username} - {team}"[:100],
+            "allowed_mentions": {"parse": []},
+            "embeds": [{"title": f"Development application: {team}",
+                        "description": "Self-reported identity. Verify with applicant before taking action.",
+                        "color": 10182117, "fields": batches[0]}]
+        }, timeout=10)
+        response.raise_for_status()
+        thread_id = response.json().get("channel_id")
+        if not thread_id:
+            return fail("Application delivery could not be confirmed. Contact staff.", 502)
+        for batch in batches[1:]:
+            response = requests.post(DISCORD_WEBHOOK_URL, params={"thread_id": thread_id, "wait": "true"},
+                json={"allowed_mentions": {"parse": []},
+                      "embeds": [{"color": 10182117, "fields": batch}]}, timeout=10)
+            response.raise_for_status()
+    except (requests.RequestException, ValueError):
+        return fail("Application delivery could not be confirmed. Contact staff before retrying.", 502)
+    session.pop("application_csrf", None)
+    return jsonify(success=True, message="Application submitted successfully!")
+
 @app.route('/submit', methods=['POST'])
 def submit_application():
+    if STAFF_ONLY_MODE:
+        return submit_development_application()
     if 'user' not in session: 
         return jsonify({'error': 'Unauthorized'}), 401
     
