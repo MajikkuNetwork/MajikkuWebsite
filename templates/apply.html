@@ -67,6 +67,12 @@
     <form id="appForm">
         <h2 class="section-title">General Information</h2>
         
+        {% if manual_application %}
+        <p class="desc-text">No login required. Your self-reported details and answers will be sent to our staff Discord for recruitment review. See our <a href="/legal/privacy">Privacy Policy</a>.</p>
+        <div class="form-group"><label for="discord_username">Discord username</label><input id="discord_username" maxlength="32" required></div>
+        <div class="form-group"><label for="discord_id">Discord user ID</label><input id="discord_id" inputmode="numeric" pattern="[0-9]{17,20}" maxlength="20" required><small class="desc-text">Enable Developer Mode in Discord, then copy your user ID.</small></div>
+        <div class="form-group"><label for="hytale_name">Hytale username</label><input id="hytale_name" maxlength="64" required></div>
+        {% else %}
         <div style="display: flex; gap: 20px; margin-bottom: 20px;">
             <div class="form-group" style="flex: 1;">
                 <label>Discord Name (Verified)</label>
@@ -158,10 +164,11 @@
 
             {% endif %}
 
+        {% endif %}
         <div style="display: flex; gap: 20px;">
             <div class="form-group" style="flex: 1;">
                 <label>How old are you? (Applicants must meet the minimum age requirement for their team.)</label>
-                <input type="number" pattern="^(1[6-9]|[2-9][0-9]|100)$" class="counted-input" maxlength="3" id="age" required>
+                <input type="number" min="16" max="100" class="counted-input" maxlength="3" id="age" required>
                 <small class="char-count">0 / 3</small>
             </div>
             <div class="form-group" style="flex: 1;">
@@ -676,9 +683,9 @@
         <button
             type="submit"
             class="submit-btn"
-            {% if not player %}disabled{% endif %}
+            {% if not player and not manual_application %}disabled{% endif %}
         >
-            {% if player %}
+            {% if player or manual_application %}
                 Submit Application
             {% else %}
                 Connect Hytale Account to Apply
@@ -753,6 +760,11 @@
                 hytale_uuid: document.getElementById('hytale_uuid')
                     ? document.getElementById('hytale_uuid').value
                     : null,
+                {% if manual_application %}
+                csrf: {{ application_csrf | tojson }},
+                discord_username: document.getElementById("discord_username").value,
+                discord_id: document.getElementById("discord_id").value,
+                {% endif %}
                 age: document.getElementById('age').value,
                 timezone: document.getElementById('timezone').value,
                 availability: document.getElementById('availability').value,
