@@ -21,6 +21,7 @@
 <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <div class="nav-links">
 <a href="/">Home</a>
+{% if not staff_only_mode or session.get("user") %}
 <div class="nav-item"><button class="nav-link nav-dropdown-toggle" type="button">Play <span class="nav-caret">▼</span></button><div class="nav-dropdown">
 <a class="dropdown-link" href="/events">Events<small>Gatherings, competitions, and community activities.</small></a>
 <a class="dropdown-link" href="/stats">Player Stats<small>Player profiles and network statistics.</small></a>
@@ -47,7 +48,8 @@
 <a class="mega-link" href="/apply?team=coordinator"><span class="mega-link-title">Content Creator / Community</span><span class="mega-link-desc">Explore community-facing opportunities.</span></a></section>
 </div></div></div>
 <a href="/wiki">Wiki</a>
-<a href="https://store.majikku.org" target="_blank" rel="noopener noreferrer" class="nav-highlight">Store</a>
+{% if store_enabled %}<a href="https://store.majikku.org" target="_blank" rel="noopener noreferrer" class="nav-highlight">Store</a>{% endif %}
+{% else %}<a href="/staff">Staff Team</a>{% endif %}
 <a href="https://discord.com/invite/yMDBmnQCYd" target="_blank" rel="noopener noreferrer" class="nav-highlight">Discord</a>
 {% if session.get('is_admin') or session.get('is_coord') or session.get('is_story') or session.get('is_wiki_lead') or session.get('is_wiki_editor') %}<a href="/admin" class="nav-btn-admin">Admin</a>{% endif %}
 {% if session.get('user') %}<a href="/logout" class="nav-btn-logout">Logout</a>{% else %}<a href="/login">Login</a>{% endif %}
@@ -55,7 +57,7 @@
 </nav>
 <main class="content-wrapper container">{% block content %}{% endblock %}</main>
 <footer class="site-footer"><div>
-<div class="footer-links"><a href="/staff" class="footer-link-main">Staff Team</a><a href="/report/player" class="footer-link-main">Report Incident</a><a href="/socials" class="footer-link-main">Social Media</a></div>
+<div class="footer-links"><a href="/staff" class="footer-link-main">Staff Team</a>{% if not staff_only_mode or session.get("user") %}<a href="/report/player" class="footer-link-main">Report Incident</a><a href="/socials" class="footer-link-main">Social Media</a>{% endif %}</div>
 <div class="footer-legal"><a href="/legal/tos" class="footer-link-legal">Terms of Service</a><a href="/legal/privacy" class="footer-link-legal">Privacy Policy</a><a href="/legal/refund" class="footer-link-legal">Refund Policy</a></div>
 <div class="footer-copy">&copy; 2026 Majikku Network. All Rights Reserved.<br>Majikku Network is an independent community and is not affiliated with Hypixel Studios.</div>
 </div></footer>
