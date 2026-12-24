@@ -105,84 +105,443 @@ INITIAL_WIKI_DATA = {
     "races": {"title": "Races", "category": "Lore", "content": "<h3>The Kweebecs</h3>"}
 }
 
+
 LEGAL_DATA = {
     "tos": {
         "title": "Terms of Service",
         "content": """
-            <p><strong>Last Updated:</strong> 01/04/2026</p>
-            
+            <p><strong>Last Updated:</strong> 12/23/2026</p>
+
             <h3>1. Acceptance of Terms</h3>
-            <p>By accessing or using Majikku (the "Service"), including our game servers, Discord server, and website, you agree to be bound by these Terms. If you disagree with any part of the terms, you may not access the Service.</p>
-            
-            <h3>2. User Conduct</h3>
-            <p>You agree to follow all rules outlined in our Rules Document. Specifically, you agree <strong>NOT</strong> to:</p>
+            <p>By accessing or using Majikku Network ("Majikku," "we," "our," or "us"), including our game servers, website, Discord community, online store, and other associated services (collectively, the "Services"), you agree to be bound by these Terms of Service.</p>
+            <p>These Terms should be read alongside our <a href="/legal/privacy">Privacy Policy</a>, <a href="/legal/refund">Refund Policy</a>, <a href="/rules">Community Rules</a>, and any additional policies applicable to specific Services.</p>
+            <p>If you do not agree to these Terms, you may not access or use the Services.</p>
+
+            <h3>2. Eligibility and Age Requirements</h3>
+            <p>You must be at least 13 years of age, or the applicable minimum age required in your jurisdiction, whichever is higher, to access Majikku Network.</p>
+            <p>If you are under the age of legal majority in your jurisdiction, you must obtain permission from a parent or legal guardian where required by applicable law.</p>
+            <p>Users under the age of legal majority must obtain appropriate parental or guardian authorization before completing purchases.</p>
+            <p>Users must also satisfy any applicable age and eligibility requirements imposed by Hytale, Discord, and other third-party platforms used to access our Services.</p>
+
+            <h3>3. Account Registration and Responsibility</h3>
+            <p>Certain features of Majikku Network may require authentication through Discord, Hytale, or other supported authentication providers.</p>
+            <p>You are responsible for:</p>
             <ul>
-                <li>Use cheats, exploits, or third-party software to gain an unfair advantage.</li>
-                <li>Harass, threaten, or abuse other players or staff members.</li>
-                <li>Attempt to crash, lag, or disrupt the server operations.</li>
+                <li>Maintaining the security of your accounts and authentication credentials.</li>
+                <li>Providing accurate information when required.</li>
+                <li>Protecting your linked accounts against unauthorized access.</li>
+                <li>Promptly notifying Majikku Network of suspected account compromises.</li>
+                <li>Ensuring that your use of the Services complies with these Terms.</li>
             </ul>
+            <p>Users must not impersonate other individuals, misrepresent their identity, or access accounts without authorization.</p>
+            <p>Account owners may be held responsible for activity conducted through their accounts, subject to reasonable consideration of unauthorized access and applicable law.</p>
 
-            <h3>3. Account Responsibility</h3>
-            <p>You are responsible for safeguarding the account you use to access the Service. You are responsible for any activities or actions under your account, whether you authorized them or not.</p>
+            <h3>4. User Conduct and Community Rules</h3>
+            <p>All users must comply with Majikku Network's official <a href="/rules">Community Rules</a> and any additional rules applicable to specific game modes, events, or Services.</p>
+            <p>Users agree <strong>NOT</strong> to:</p>
+            <ul>
+                <li>Use cheats, exploits, unauthorized modifications, or third-party software to gain an unfair advantage.</li>
+                <li>Harass, threaten, discriminate against, or abuse other players or staff members.</li>
+                <li>Engage in bullying, targeted harassment, or malicious behavior.</li>
+                <li>Publish or distribute another individual's private information without authorization.</li>
+                <li>Attempt to crash, overload, disrupt, or interfere with our infrastructure.</li>
+                <li>Exploit vulnerabilities or intentionally bypass security measures.</li>
+                <li>Engage in fraudulent transactions, scams, or deceptive activities.</li>
+                <li>Impersonate staff members, administrators, or other users.</li>
+                <li>Evade account restrictions, punishments, or bans.</li>
+                <li>Abuse reporting, appeal, application, or support systems.</li>
+                <li>Distribute malicious software, harmful links, or unauthorized advertisements.</li>
+                <li>Engage in conduct that violates applicable laws or regulations.</li>
+            </ul>
+            <p>Suspected vulnerabilities and exploits should be reported through our official reporting or support channels rather than used for personal advantage.</p>
 
-            <h3>4. Termination</h3>
-            <p>We may terminate or suspend your access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.</p>
-            <p><strong>Ban Appeals:</strong> Appeals are processed at the sole discretion of the Senior Moderators and the Leadership team.</p>
+            <h3>5. Moderation and Enforcement</h3>
+            <p>Majikku Network reserves the right to investigate suspected violations of these Terms, community rules, and applicable policies.</p>
+            <p>Authorized staff members may take appropriate enforcement actions, including:</p>
+            <ul>
+                <li>Verbal or recorded warnings.</li>
+                <li>Temporary or permanent communication restrictions.</li>
+                <li>Removal of improperly obtained items or benefits.</li>
+                <li>Temporary or permanent gameplay restrictions.</li>
+                <li>Temporary or permanent account suspensions.</li>
+                <li>Restrictions across associated Majikku Network Services.</li>
+            </ul>
+            <p>Enforcement decisions may consider the severity of the violation, previous moderation history, available evidence, and risks to the community or infrastructure.</p>
+            <p>Immediate restrictions may be imposed without prior notice when reasonably necessary to protect users, staff, or the Services.</p>
 
-            <h3>5. Changes</h3>
-            <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time.</p>
+            <h3>6. Punishment Appeals</h3>
+            <p>Eligible moderation actions may be appealed through Majikku Network's official punishment appeal system.</p>
+            <p><strong>Ban Appeals:</strong> Appeals are reviewed at the discretion of authorized moderation personnel, Senior Moderators, and the Leadership Team.</p>
+            <p>Submitting an appeal does not guarantee that a punishment will be reduced or overturned.</p>
+            <p>Certain severe violations, including confirmed payment fraud, significant security threats, or repeated serious misconduct, may result in restrictions designated as non-appealable.</p>
+            <p>Majikku Network reserves the right to reject abusive, fraudulent, repetitive, or intentionally misleading appeals.</p>
+            <p>Nothing in this section restricts rights or remedies available under applicable law.</p>
+
+            <h3>7. Reports, Applications, and Support Submissions</h3>
+            <p>Users may submit player reports, bug reports, punishment appeals, staff applications, content creator applications, and other support requests through authorized channels.</p>
+            <p>Users agree to provide information that is accurate to the best of their knowledge and must not knowingly submit false evidence or misleading claims.</p>
+            <p>Submitting a report, application, or request does not guarantee a particular outcome, response time, or acceptance.</p>
+            <p>Information submitted through these systems may be reviewed and retained by authorized staff members in accordance with our <a href="/legal/privacy">Privacy Policy</a>.</p>
+
+            <h3>8. Digital Goods and Purchases</h3>
+            <p>Majikku Network may offer digital goods and services through its official online store or other authorized purchasing platforms.</p>
+            <p>All purchases are subject to our <a href="/legal/refund">Refund Policy</a> and any applicable third-party payment provider terms.</p>
+            <p>Purchasing digital content grants a limited, non-exclusive, non-transferable, and revocable license to access the purchased content within the Services.</p>
+            <p>Digital goods, ranks, virtual currencies, and gameplay benefits:</p>
+            <ul>
+                <li>Do not constitute personal property or ownership of Majikku Network.</li>
+                <li>Have no real-world monetary value outside the Services.</li>
+                <li>May not be sold, transferred, or exchanged for real-world currency without express authorization.</li>
+                <li>Remain subject to community rules, moderation policies, and applicable gameplay restrictions.</li>
+            </ul>
+            <p>Purchases do not grant immunity from moderation or preferential treatment in enforcement decisions.</p>
+
+            <h3>9. Virtual Items and Gameplay Progression</h3>
+            <p>Player progression, characters, inventories, statistics, virtual currencies, guilds, and other gameplay-related data exist as part of the Services.</p>
+            <p>Majikku Network reserves the right to modify gameplay mechanics, rebalance content, correct errors, remove improperly obtained items, and perform necessary data adjustments.</p>
+            <p>Server resets, rollbacks, updates, technical failures, or maintenance may result in changes to or loss of gameplay progression.</p>
+            <p>Where reasonably possible, Majikku Network will attempt to minimize unnecessary disruption and data loss.</p>
+
+            <h3>10. Intellectual Property</h3>
+            <p>Majikku Network's original branding, logos, website content, custom software, artwork, designs, storylines, and other original materials are owned by Majikku Network or their respective rights holders.</p>
+            <p>Users may not reproduce, redistribute, sell, modify, or commercially exploit protected materials without appropriate authorization, except where permitted by applicable law or an applicable license.</p>
+            <p>Third-party trademarks, assets, software, and intellectual property remain the property of their respective owners.</p>
+            <p><strong>Non-Affiliation Disclaimer:</strong> Majikku Network is an independent community and is not officially affiliated with, endorsed by, sponsored by, or operated by Hytale, Hypixel Studios, Discord, or their respective owners.</p>
+
+            <h3>11. User-Generated Content</h3>
+            <p>Users may create or submit content through the Services, including messages, builds, screenshots, suggestions, reports, and other community contributions.</p>
+            <p>Users retain any intellectual property rights they hold in their original content.</p>
+            <p>By submitting content through the Services, users grant Majikku Network a non-exclusive, worldwide, royalty-free license to store, reproduce, display, and process that content to the extent reasonably necessary to operate, moderate, and maintain the Services.</p>
+            <p>Users are responsible for ensuring that submitted content does not infringe upon the rights of others or violate applicable laws.</p>
+            <p>Majikku Network reserves the right to remove content that violates these Terms or community rules.</p>
+
+            <h3>12. Third-Party Services</h3>
+            <p>Majikku Network relies on third-party services for certain functionality, including authentication, community communications, infrastructure, and payment processing.</p>
+            <p>Use of these services may be subject to separate terms of service and privacy policies.</p>
+            <p>Majikku Network is not responsible for the independent actions, policies, availability, or security practices of third-party services beyond its reasonable control.</p>
+
+            <h3>13. Privacy and Data Protection</h3>
+            <p>Our collection, processing, storage, and disclosure of personal information are governed by our <a href="/legal/privacy">Privacy Policy</a>.</p>
+            <p>Users are encouraged to review the Privacy Policy to understand how their information is handled and how to exercise applicable privacy rights.</p>
+
+            <h3>14. Service Availability and Changes</h3>
+            <p>Majikku Network strives to provide a reliable and enjoyable experience but does not guarantee uninterrupted, error-free, or permanent availability of the Services.</p>
+            <p>The Services may be temporarily or permanently modified, restricted, suspended, or discontinued due to:</p>
+            <ul>
+                <li>Scheduled or emergency maintenance.</li>
+                <li>Software updates and technical issues.</li>
+                <li>Security incidents.</li>
+                <li>Infrastructure or hosting limitations.</li>
+                <li>Changes to third-party services.</li>
+                <li>Operational or financial circumstances.</li>
+                <li>Other events outside our reasonable control.</li>
+            </ul>
+            <p>Majikku Network reserves the right to introduce, modify, or remove features, game modes, content, and Services, subject to applicable law.</p>
+
+            <h3>15. Disclaimer of Warranties</h3>
+            <p>To the maximum extent permitted by applicable law, the Services are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.</p>
+            <p>Majikku Network makes no guarantees regarding uninterrupted availability, error-free operation, compatibility, preservation of gameplay data, or the suitability of the Services for a particular purpose.</p>
+            <p>Nothing in these Terms excludes warranties, guarantees, or consumer rights that cannot lawfully be excluded.</p>
+
+            <h3>16. Limitation of Liability</h3>
+            <p>To the maximum extent permitted by applicable law, Majikku Network and its operators, administrators, staff members, and authorized representatives shall not be liable for indirect, incidental, special, or consequential damages arising from the use of or inability to use the Services.</p>
+            <p>This may include losses resulting from:</p>
+            <ul>
+                <li>Server downtime or interruptions.</li>
+                <li>Loss of gameplay progression or virtual items.</li>
+                <li>Unauthorized access outside our reasonable control.</li>
+                <li>Third-party service failures.</li>
+                <li>Technical errors or software incompatibilities.</li>
+                <li>Lawful enforcement of community rules.</li>
+            </ul>
+            <p>To the extent permitted by applicable law, Majikku Network's aggregate liability arising from the Services shall not exceed the greater of $100 USD or the amount paid directly by the affected user for Majikku Network Services during the twelve months preceding the event giving rise to the claim.</p>
+            <p>Nothing in these Terms excludes or limits liability for fraud, willful misconduct, or any other liability that cannot lawfully be excluded or limited.</p>
+
+            <h3>17. Account Suspension and Termination</h3>
+            <p>Majikku Network reserves the right to suspend or terminate access to its Services when reasonably necessary, including for:</p>
+            <ul>
+                <li>Violations of these Terms or community rules.</li>
+                <li>Fraudulent or unlawful activity.</li>
+                <li>Security threats.</li>
+                <li>Abuse of staff members or other users.</li>
+                <li>Attempts to circumvent moderation actions.</li>
+                <li>Legal or regulatory requirements.</li>
+                <li>Discontinuation of the Services.</li>
+            </ul>
+            <p>Users may voluntarily discontinue their use of Majikku Network at any time.</p>
+            <p>Termination does not automatically remove moderation records, transaction records, or other information that may lawfully be retained under our <a href="/legal/privacy">Privacy Policy</a>.</p>
+
+            <h3>18. Governing Law and Dispute Resolution</h3>
+            <p>These Terms shall be governed by and interpreted in accordance with the laws of the Commonwealth of Massachusetts and applicable federal laws of the United States, without regard to conflict-of-law principles.</p>
+            <p>Users are encouraged to contact Majikku Network directly to attempt to resolve disputes informally before pursuing formal legal action.</p>
+            <p>Where legally permitted, disputes that cannot be resolved informally shall be subject to the jurisdiction of the appropriate state or federal courts located in Massachusetts, United States.</p>
+            <p>Nothing in this section deprives users of mandatory consumer protections, jurisdictional rights, or other legal remedies available under the laws of their place of residence.</p>
+
+            <h3>19. Severability and Waiver</h3>
+            <p>If any provision of these Terms is determined to be invalid, unlawful, or unenforceable, the remaining provisions shall continue in effect to the extent permitted by law.</p>
+            <p>Failure by Majikku Network to enforce a provision of these Terms on a particular occasion does not constitute a permanent waiver of that provision.</p>
+
+            <h3>20. Changes to These Terms</h3>
+            <p>Majikku Network reserves the right to update these Terms to reflect changes in its Services, operational requirements, or applicable laws.</p>
+            <p>Updated Terms will be published on our website with a revised "Last Updated" date.</p>
+            <p>Reasonable notice of material changes will be provided where appropriate or legally required.</p>
+            <p>Continued use of the Services following the effective date of updated Terms constitutes acceptance to the extent permitted by applicable law. Where affirmative consent is legally required, it will be obtained separately.</p>
+
+            <h3>21. Contact Information</h3>
+            <p>For questions or concerns regarding these Terms of Service, please contact:</p>
+            <p>
+                <strong>Majikku Network</strong><br>
+                Website: <a href="https://majikku.org">majikku.org</a><br>
+                Email: <a href="mailto:support@majikku.org">support@majikku.org</a>
+            </p>
         """
     },
     "privacy": {
         "title": "Privacy Policy",
         "content": """
-            <p><strong>Last Updated:</strong> 01/04/2026</p>
+            <p><strong>Last Updated:</strong> 12/23/2026</p>
 
             <h3>1. Introduction</h3>
-            <p>Welcome to Majikku ("we," "our," or "us"). We are committed to protecting your privacy. This policy explains what information we collect when you join our server, use our website, or interact with our services.</p>
+            <p>Welcome to Majikku Network ("Majikku," "we," "our," or "us"). We are committed to respecting and protecting the privacy of our players, community members, and website visitors.</p>
+            <p>This Privacy Policy explains how we collect, use, store, protect, and disclose information when you access or interact with our game servers, website, Discord community, online store, and other associated services (collectively, the "Services").</p>
 
             <h3>2. Information We Collect</h3>
-            <p>To facilitate gameplay, moderation, and reward delivery, we collect and store the following specific technical identifiers:</p>
+            <p>Depending on how you interact with our Services, we may collect and process the following information:</p>
+
+            <h4>Account and Identification Information</h4>
             <ul>
-                <li><strong>Discord ID:</strong> Used for authentication on our website and linking your community profile.</li>
-                <li><strong>Game UUIDs (Hytale):</strong> Used to uniquely identify your game character in our database.</li>
-                <li><strong>In-Game Usernames:</strong> Used for display purposes and command execution.</li>
+                <li>Discord user IDs, usernames, and profile information.</li>
+                <li>Hytale player UUIDs and in-game usernames.</li>
+                <li>Linked account information.</li>
+                <li>Authentication information and OAuth2 tokens.</li>
+                <li>Account registration and login timestamps.</li>
             </ul>
+
+            <h4>Technical Information</h4>
+            <ul>
+                <li>Internet Protocol (IP) addresses.</li>
+                <li>Browser and device information.</li>
+                <li>Connection and session information.</li>
+                <li>Server logs, error logs, and diagnostic information.</li>
+                <li>Website cookies and authentication session identifiers.</li>
+            </ul>
+
+            <h4>Gameplay and Community Information</h4>
+            <ul>
+                <li>Player statistics, progression, achievements, and inventory information.</li>
+                <li>In-game ranks, permissions, and rewards.</li>
+                <li>Gameplay activity and relevant chat or command logs.</li>
+                <li>Moderation history, including warnings, bans, mutes, and other disciplinary actions.</li>
+                <li>Player reports, bug reports, punishment appeals, staff applications, and other support submissions.</li>
+                <li>Communications submitted through our official support channels.</li>
+            </ul>
+
+            <h4>Purchase and Transaction Information</h4>
+            <p>When purchases are made through our online store, we may receive and retain information necessary to fulfill purchases and maintain transaction records, including:</p>
+            <ul>
+                <li>Transaction identifiers.</li>
+                <li>Purchased products and services.</li>
+                <li>Purchase dates and amounts.</li>
+                <li>Associated player accounts.</li>
+                <li>Payment and delivery status.</li>
+                <li>Billing or contact information made available by our payment providers.</li>
+            </ul>
+            <p>Payment information, including credit and debit card details, is processed by authorized third-party payment providers. Majikku Network does not directly collect or store full payment card information.</p>
 
             <h3>3. How We Use Your Information</h3>
-            <p>We use this data strictly for backend server functionality, including but not limited to:</p>
+            <p>We use collected information for legitimate operational, administrative, contractual, security, and community-related purposes, including:</p>
             <ul>
-                <li><strong>Account Linking:</strong> Connecting your Discord account to your in-game player data.</li>
-                <li><strong>Moderation:</strong> Tracking warnings, bans, mutes, and appeals (based on the LiteBans architecture).</li>
-                <li><strong>Rewards:</strong> Delivering in-game items or ranks based on purchases or events.</li>
+                <li><strong>Authentication:</strong> Allowing users to securely access our Services.</li>
+                <li><strong>Account Linking:</strong> Connecting Discord accounts, Hytale accounts, and associated player profiles.</li>
+                <li><strong>Gameplay:</strong> Maintaining player progression, statistics, inventories, and other gameplay functionality.</li>
+                <li><strong>Moderation:</strong> Investigating reports, enforcing community rules, preventing ban evasion, and processing appeals.</li>
+                <li><strong>Community Management:</strong> Processing staff applications, managing permissions, and administering community activities.</li>
+                <li><strong>Purchases and Rewards:</strong> Delivering purchased digital goods, ranks, event rewards, and other benefits.</li>
+                <li><strong>Customer Support:</strong> Responding to inquiries, reports, technical issues, and purchase-related concerns.</li>
+                <li><strong>Security:</strong> Detecting unauthorized access, fraudulent activity, exploits, and threats to our infrastructure.</li>
+                <li><strong>Service Improvement:</strong> Diagnosing technical issues and improving the functionality, reliability, and performance of our Services.</li>
+                <li><strong>Legal Compliance:</strong> Fulfilling applicable legal, regulatory, and financial obligations.</li>
             </ul>
+            <p>Where required by applicable law, we process personal information based on consent, contractual necessity, legitimate interests, or legal obligations.</p>
 
-            <h3>4. Data Sharing</h3>
-            <p>We do not sell, trade, or rent your personal identification information to others. We may share generic aggregated demographic information not linked to any personal identification information regarding visitors and users with our business partners and advertisers.</p>
+            <h3>4. Cookies and Session Technologies</h3>
+            <p>Our website may use cookies and similar technologies to maintain authentication sessions, remember user preferences, protect against unauthorized access, and provide essential website functionality.</p>
+            <p>Users may manage or disable cookies through their browser settings. However, disabling essential cookies may prevent certain features, including account authentication, from functioning correctly.</p>
+            <p>Where legally required, we will obtain consent before using non-essential cookies or similar tracking technologies.</p>
 
-            <h3>5. Data Security</h3>
-            <p>We adopt appropriate data collection, storage, and processing practices and security measures to protect against unauthorized access to your personal information (specifically the Discord OAuth2 tokens and database entries).</p>
+            <h3>5. Data Sharing and Third-Party Services</h3>
+            <p>Majikku Network does not sell, rent, or trade personal information.</p>
+            <p>We may disclose limited information to authorized third parties when necessary to operate our Services, including:</p>
+            <ul>
+                <li>Discord for authentication and community integration.</li>
+                <li>Hytale and its associated authentication services.</li>
+                <li>Website, game server, and database hosting providers.</li>
+                <li>Infrastructure, security, and content delivery providers.</li>
+                <li>Authorized payment processors and storefront providers.</li>
+                <li>Authorized staff members who require access to perform their responsibilities.</li>
+                <li>Government authorities or law enforcement when disclosure is legally required.</li>
+            </ul>
+            <p>Third-party services may process information according to their own privacy policies. We encourage users to review the applicable policies of any third-party services they use.</p>
+            <p>We may also use or disclose aggregated or anonymized information that cannot reasonably be used to identify individual users.</p>
+
+            <h3>6. Data Retention</h3>
+            <p>We retain personal information only for as long as reasonably necessary to provide our Services, maintain account functionality, enforce community rules, resolve disputes, protect our infrastructure, and comply with applicable legal obligations.</p>
+            <p>Certain information, including moderation records, security logs, and transaction records, may be retained after an account becomes inactive or is deleted when reasonably necessary for fraud prevention, community safety, legal compliance, or the establishment and defense of legal claims.</p>
+            <p>Information that is no longer required will be deleted or anonymized in accordance with applicable law and our operational requirements.</p>
+
+            <h3>7. Data Security</h3>
+            <p>We implement reasonable technical and organizational safeguards designed to protect personal information against unauthorized access, disclosure, alteration, loss, or destruction.</p>
+            <p>Access to sensitive information is restricted to authorized individuals with a legitimate operational need.</p>
+            <p>Although we take reasonable precautions to protect user information, no method of electronic transmission or storage is completely secure. We cannot guarantee absolute security.</p>
+
+            <h3>8. Children's Privacy</h3>
+            <p>Majikku Network's Services are intended for individuals who are at least 13 years of age, or the applicable minimum age required in their jurisdiction, whichever is higher.</p>
+            <p>We do not knowingly collect personal information from children under the applicable minimum age.</p>
+            <p>Individuals under the age of legal majority must obtain permission from a parent or legal guardian where required by applicable law.</p>
+            <p>If we become aware that personal information has been collected from a child in violation of applicable privacy laws, we will take appropriate steps to restrict access and remove that information, subject to applicable legal requirements.</p>
+            <p>Parents or legal guardians who believe their child's information has been collected improperly may contact us at <a href="mailto:support@majikku.org">support@majikku.org</a>.</p>
+
+            <h3>9. Your Privacy Rights</h3>
+            <p>Depending on your jurisdiction, including under applicable United States, European Union, and United Kingdom privacy laws, you may have the right to:</p>
+            <ul>
+                <li>Request access to personal information we maintain about you.</li>
+                <li>Request correction of inaccurate or incomplete information.</li>
+                <li>Request deletion of your personal information.</li>
+                <li>Request restriction of certain processing activities.</li>
+                <li>Object to certain uses of your personal information.</li>
+                <li>Request a portable copy of eligible personal information.</li>
+                <li>Withdraw consent where processing is based on consent.</li>
+                <li>Lodge a complaint with an applicable data protection authority.</li>
+            </ul>
+            <p>Requests may be subject to identity verification and applicable legal exceptions.</p>
+            <p>Deleting personal information may result in the loss of account functionality, linked accounts, gameplay progression, or access to certain Services.</p>
+            <p>Submitting a deletion request does not automatically require the removal of information that we are legally permitted or required to retain.</p>
+            <p>Privacy-related requests may be submitted to <a href="mailto:support@majikku.org">support@majikku.org</a>.</p>
+
+            <h3>10. International Data Transfers</h3>
+            <p>Majikku Network operates from the United States. Our infrastructure and third-party service providers may process or store information in other jurisdictions.</p>
+            <p>Where applicable, we will implement legally required safeguards for international transfers of personal information.</p>
+
+            <h3>11. Changes to This Privacy Policy</h3>
+            <p>We may update this Privacy Policy to reflect changes to our Services, operational practices, or applicable legal requirements.</p>
+            <p>Updated versions will be published on our website with a revised "Last Updated" date.</p>
+            <p>Where required by law, we will provide additional notice or obtain consent before implementing material changes.</p>
+
+            <h3>12. Contact Information</h3>
+            <p>For questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact:</p>
+            <p>
+                <strong>Majikku Network</strong><br>
+                Website: <a href="https://majikku.org">majikku.org</a><br>
+                Email: <a href="mailto:support@majikku.org">support@majikku.org</a>
+            </p>
         """
     },
     "refund": {
         "title": "Refund Policy",
         "content": """
-            <p><strong>Last Updated:</strong> 01/04/2026</p>
+            <p><strong>Last Updated:</strong> 12/23/2026</p>
 
-            <h3>1. Digital Goods</h3>
-            <p>All items, ranks, and services purchased on the Majikku store are digital intangible goods.</p>
+            <h3>1. Introduction</h3>
+            <p>This Refund Policy governs purchases made through the official Majikku Network store and any other authorized purchasing platforms operated on behalf of Majikku Network.</p>
+            <p>By completing a purchase, you acknowledge that you have reviewed and agreed to this Refund Policy, our <a href="/legal/tos">Terms of Service</a>, and any applicable terms imposed by our authorized payment or storefront providers.</p>
+            <p>Nothing in this policy limits any non-waivable rights provided under applicable consumer protection laws.</p>
 
-            <h3>2. No Refunds</h3>
-            <p>Because our products are digital and delivered immediately upon payment execution, all sales are final. We do not offer refunds, returns, or exchanges once the transaction is complete and the digital goods have been delivered.</p>
+            <h3>2. Digital Goods and Services</h3>
+            <p>All products offered through Majikku Network are digital goods or services. These may include, but are not limited to:</p>
+            <ul>
+                <li>In-game ranks.</li>
+                <li>Cosmetic items.</li>
+                <li>Virtual currencies.</li>
+                <li>In-game items and rewards.</li>
+                <li>Gameplay-related benefits.</li>
+                <li>Other digital content and services.</li>
+            </ul>
+            <p>Purchases grant a limited, non-exclusive, non-transferable, and revocable license to access or use the purchased digital content within Majikku Network.</p>
+            <p>Purchases do not grant ownership of any portion of Majikku Network, its infrastructure, intellectual property, or underlying game systems.</p>
+            <p>Digital goods have no real-world monetary value outside the Services and may not be exchanged for real-world currency except where expressly authorized or required by law.</p>
 
-            <h3>3. Chargebacks</h3>
-            <p>Any attempt to chargeback or dispute a payment via PayPal, your bank, or other payment processors will result in an automatic and <strong>permanent ban</strong> from the Majikku network (including Game Servers, Discord, and Website). This ban allows no opportunity for appeal.</p>
+            <h3>3. Refund Eligibility</h3>
+            <p>Except where required by applicable law or authorized under this policy, <strong>all purchases are considered final</strong> once the purchased digital goods or services have been successfully delivered.</p>
+            <p>Refunds, returns, or exchanges are generally not provided for:</p>
+            <ul>
+                <li>Changes of mind.</li>
+                <li>Accidental purchases caused by user error.</li>
+                <li>Dissatisfaction with purchased content.</li>
+                <li>Failure to use purchased benefits.</li>
+                <li>Loss of interest in the Services.</li>
+                <li>Account restrictions resulting from violations of our Terms of Service or community rules.</li>
+                <li>Changes to gameplay mechanics, balancing, or digital content.</li>
+            </ul>
+            <p>Refund requests may be considered in circumstances involving:</p>
+            <ul>
+                <li>Duplicate transactions.</li>
+                <li>Technical errors resulting in incorrect charges.</li>
+                <li>Failure to deliver purchased digital goods.</li>
+                <li>Unauthorized transactions.</li>
+                <li>Material discrepancies between the advertised and delivered product.</li>
+                <li>Other circumstances in which a refund is required by applicable law.</li>
+            </ul>
+            <p>Refund requests will be reviewed on a case-by-case basis.</p>
 
-            <h3>4. Server Termination</h3>
-            <p>In the event that Majikku closes or ceases operation, no refunds will be issued for previously purchased ranks or items.</p>
+            <h3>4. Delivery of Digital Goods</h3>
+            <p>Digital goods are generally delivered automatically following successful payment confirmation.</p>
+            <p>Delivery may be delayed due to payment verification, technical issues, server maintenance, or circumstances outside our reasonable control.</p>
+            <p>Users who do not receive their purchased goods should contact <a href="mailto:support@majikku.org">support@majikku.org</a> and provide the relevant transaction information.</p>
+            <p>Majikku Network will make reasonable efforts to investigate and resolve delivery-related issues.</p>
+
+            <h3>5. Chargebacks and Payment Disputes</h3>
+            <p>Users experiencing purchase-related issues are encouraged to contact Majikku Network support before initiating a payment dispute so that we have an opportunity to investigate and resolve the issue.</p>
+            <p>Majikku Network reserves the right to temporarily restrict access to disputed digital goods or associated account benefits while a payment dispute is being investigated.</p>
+            <p>Fraudulent, abusive, or intentionally dishonest chargebacks may result in:</p>
+            <ul>
+                <li>Revocation of purchased digital goods and associated benefits.</li>
+                <li>Suspension or <strong>permanent termination</strong> of the associated account.</li>
+                <li>Restrictions on access to Majikku Network game servers, website, Discord community, and other Services.</li>
+                <li>Submission of relevant transaction and account records to authorized payment processors for dispute resolution.</li>
+            </ul>
+            <p>Permanent restrictions resulting from confirmed payment fraud may be designated as <strong>non-appealable</strong>, subject to applicable law.</p>
+            <p>Legitimate payment disputes and the lawful exercise of consumer protection rights will not, by themselves, be treated as fraudulent conduct.</p>
+
+            <h3>6. Account Suspensions and Terminations</h3>
+            <p>Purchasing digital goods does not exempt users from Majikku Network's <a href="/legal/tos">Terms of Service</a> or <a href="/rules">Community Rules</a>.</p>
+            <p>Users who receive account restrictions, suspensions, or permanent bans as a result of their conduct are generally not entitled to refunds for previously delivered digital goods, except where required by applicable law.</p>
+
+            <h3>7. Changes to Digital Goods</h3>
+            <p>Majikku Network reserves the right to reasonably modify, rebalance, replace, or discontinue digital goods and associated benefits as necessary to maintain gameplay balance, comply with applicable requirements, or improve the Services.</p>
+            <p>Where appropriate, replacement benefits or other remedies may be provided.</p>
+            <p>This provision does not exclude remedies required by applicable consumer protection laws.</p>
+
+            <h3>8. Service Discontinuation</h3>
+            <p>Majikku Network does not guarantee that its Services, game servers, or digital goods will remain available indefinitely.</p>
+            <p>In the event of a permanent closure or discontinuation of Services, refunds for previously delivered digital goods will generally not be provided, except where required by applicable law or where an applicable purchase agreement provides otherwise.</p>
+
+            <h3>9. International Consumer Rights</h3>
+            <p>Users may have additional refund, cancellation, or withdrawal rights under the laws of their jurisdiction.</p>
+            <p>Where permitted by applicable law, users may expressly consent during checkout to the immediate delivery of digital content and acknowledge that doing so may result in the loss of an otherwise applicable statutory withdrawal right.</p>
+            <p>Nothing in this Refund Policy overrides mandatory consumer protection rights.</p>
+
+            <h3>10. Third-Party Payment Providers</h3>
+            <p>Purchases may be processed through authorized third-party storefronts or payment providers.</p>
+            <p>Transactions may also be subject to the applicable terms, refund procedures, and dispute resolution policies of those providers.</p>
+            <p>Where a third-party provider acts as the merchant of record, refund requests may need to be processed directly through that provider.</p>
+
+            <h3>11. Changes to This Refund Policy</h3>
+            <p>Majikku Network reserves the right to update this Refund Policy.</p>
+            <p>Updated versions will be published on our website with a revised "Last Updated" date.</p>
+            <p>Changes will not retroactively remove rights associated with purchases already completed where prohibited by applicable law.</p>
+
+            <h3>12. Contact Information</h3>
+            <p>For purchase-related questions, missing digital goods, refund requests, or payment disputes, please contact:</p>
+            <p>
+                <strong>Majikku Network</strong><br>
+                Website: <a href="https://majikku.org">majikku.org</a><br>
+                Email: <a href="mailto:support@majikku.org">support@majikku.org</a>
+            </p>
+            <p>When contacting support, please include your in-game username, transaction identifier, and a description of the issue. Never include passwords or full payment card information.</p>
         """
     }
 }
+
 
 # --- DATABASE CONNECTION ---
 def get_db_connection():
