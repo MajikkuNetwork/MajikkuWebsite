@@ -41,7 +41,7 @@ def render_site(content, page, slug=None, *, preview=False):
             return url_for("website_preview",page=target,slug=article_slug) if article_slug else url_for("website_preview",page=target)
         return url_for("studio_article",slug=article_slug) if target=="article" else url_for({"home":"home","game":"studio_game","development":"studio_development","studio":"studio_about","community":"studio_community"}[target])
     def asset_url(value):
-        if preview and value.startswith("/static/") and value!="/static/dragon-hero.webp":
+        if preview and value.startswith("/static/") and value!="/static/studio-hero.webp":
             return "https://majikku.org"+value
         return value
     return render_template("studio_site.html",c=content,page=page,article=article,

@@ -1678,7 +1678,7 @@ from studio_site import public_content, render_site
 def home():
     return render_site(public_content(), "home")
 
-@app.get("/project-dragon")
+@app.get("/our-game")
 def studio_game():
     return render_site(public_content(), "game")
 

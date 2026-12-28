@@ -7,11 +7,19 @@ class ContentContract(unittest.TestCase):
     def test_defaults(self):
         self.assertEqual(defaults(),validate_document(defaults()))
         self.assertEqual(defaults(),decode(json.dumps(defaults())))
+    def test_public_branding_and_roadmap(self):
+        data=defaults()
+        self.assertEqual(data["settings"]["brand"],"Majikku")
+        self.assertEqual(data["settings"]["game_label"],"Our Game")
+        self.assertNotIn("project dragon",json.dumps(data).casefold())
+        self.assertEqual(data["milestones"],[])
+        self.assertIn("coming soon",data["development"]["roadmap_note"].casefold())
+        self.assertEqual(validate_section("milestones",[]),[])
     def test_untrusted_urls(self):
         for value in ["javascript:alert(1)","//evil.example/x","https://a:b@example.com", "https://good.example/\\x","/static/../secret","https://good.example/\n"]:
             with self.subTest(value=value):
                 self.assertFalse(valid_url(value,True))
-        self.assertTrue(valid_url("/static/dragon-hero.webp",True))
+        self.assertTrue(valid_url("/static/studio-hero.webp",True))
         self.assertTrue(valid_url("https://example.com/art.webp",True))
     def test_duplicate_article(self):
         a={"slug":"entry","title":"Title","date":"2026-12-28","category":"News","summary":"Summary","body":"Body","image":"","image_caption":""}
