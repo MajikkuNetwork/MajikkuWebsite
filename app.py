@@ -1152,7 +1152,7 @@ def development_denied():
 
 @app.before_request
 def enforce_development_access():
-    if request.endpoint in {"static", "logout"}:
+    if request.endpoint in {"static", "logout", "home", "studio_development", "studio_about", "studio_community", "studio_article", "studio_game"}:
         return
     if STAFF_ONLY_MODE and "user" in session:
         user_id = session["user"].get("id")
@@ -1672,14 +1672,31 @@ def build_wiki_tree(pages):
             current = current[part]["subcategories"]
     return tree
 
+from studio_site import public_content, render_site
+
 @app.route('/')
 def home():
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True) 
-    cursor.execute("SELECT * FROM announcements WHERE category='NEWS' ORDER BY id DESC")
-    posts = cursor.fetchall()
-    conn.close()
-    return render_template('home.html', user=session.get('user'), announcements=posts)
+    return render_site(public_content(), "home")
+
+@app.get("/project-dragon")
+def studio_game():
+    return render_site(public_content(), "game")
+
+@app.get("/development")
+def studio_development():
+    return render_site(public_content(), "development")
+
+@app.get("/about")
+def studio_about():
+    return render_site(public_content(), "studio")
+
+@app.get("/community")
+def studio_community():
+    return render_site(public_content(), "community")
+
+@app.get("/development/<slug>")
+def studio_article(slug):
+    return render_site(public_content(), "article", slug)
 
 @app.route('/events')
 def events():
