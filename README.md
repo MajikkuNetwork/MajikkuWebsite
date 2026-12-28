@@ -4,14 +4,14 @@ Independent studio website for Majikku and its unannounced fantasy RPG. This bra
 
 ## Content management
 
-The Staff Hub manages a versioned private draft and published snapshots using its `migrations/website_cms.sql`. Apply that migration in the staff DB and grant a separate MySQL user SELECT on the **single** table `website_publication` (not the staff DB as a whole). Keep this credential distinct from both existing apps' database credentials.
+The Staff Hub keeps drafts and revision history in its private database. Create the separate cPanel database `majikkuo_public` and apply the Staff Hub migration `migrations/website_publication.sql` there. Give a separate MySQL user SELECT only on that public-content database. Give the Staff Hub database user SELECT and UPDATE there, in addition to its existing private-database privileges. Both databases must be on the same MySQL server to support atomic publication. Never grant the public reader access to the staff database. Keep this credential distinct from both existing apps' database credentials.
 
 Add to the public application's existing .env:
 ```dotenv
 STAFF_ONLY_MODE=true
 WEBSITE_CMS_HOST=localhost
 WEBSITE_CMS_PORT=3306
-WEBSITE_CMS_DB=majikkuo_staff
+WEBSITE_CMS_DB=majikkuo_public
 WEBSITE_CMS_READ_USER=majikkuo_webreader
 WEBSITE_CMS_READ_PASSWORD=REPLACE_WITH_THE_NEW_USER_PASSWORD
 ```

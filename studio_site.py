@@ -9,10 +9,13 @@ def public_content():
     if not user:
         return defaults()
     try:
+        database = os.getenv("WEBSITE_CMS_DB", "majikkuo_public")
+        if not database or database.casefold() == "majikkuo_staff":
+            raise ValueError("Configure the separate public content database")
         cn = mysql.connector.connect(host=os.getenv("WEBSITE_CMS_HOST", "localhost"),
             port=int(os.getenv("WEBSITE_CMS_PORT", "3306")), user=user,
             password=os.environ["WEBSITE_CMS_READ_PASSWORD"],
-            database=os.getenv("WEBSITE_CMS_DB", "majikkuo_staff"), connection_timeout=5)
+            database=database, connection_timeout=5)
         try:
             cur = cn.cursor()
             cur.execute("SELECT content FROM website_publication WHERE id=1")
